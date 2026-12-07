@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className += " js";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Ude — Backend Engineer</title>
 <meta name="description" content="Daniel Ude — backend engineer, 4+ years in async Python. FastAPI, PostgreSQL, Celery: multi-tenant APIs, real-time clinical updates and LLM document pipelines, built test-first.">
@@ -36,12 +37,12 @@
     --surface:#FBFCFC;
     --ink:#0E1518;
     --ink-2:#2C3A40;
-    --muted:#61727A;
+    --muted:#56666D;
     --rule:#CBD5D8;
     --rule-soft:#DCE3E5;
     --signal:#0A6E75;
     --signal-soft:#0A6E7514;
-    --warn:#9A6413;
+    --warn:#875710;
     --shadow:0 1px 0 #0e151808, 0 12px 32px -20px #0e151830;
   }
   @media (prefers-color-scheme: dark){
@@ -445,6 +446,116 @@
     :root:not([data-theme="light"]) .theme-toggle .sun{display:none}
   }
   @media (max-width:760px){.theme-toggle{width:32px;height:32px}}
+
+  /* ---------- v2: dark bands, console, live strip, diagram flow ---------- */
+  .band{
+    --bg:#0B1114;--surface:#131C20;--ink:#F1F5F5;--ink-2:#C3CFD2;--muted:#8DA0A6;
+    --rule:#2A383E;--rule-soft:#1D282D;--signal:#63D0D3;--signal-soft:#63D0D31F;--warn:#F0B35A;
+    background:var(--bg);color:var(--ink);
+    box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);
+  }
+  .hero.band{padding:84px 0 0}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+  @media (min-width:980px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px}}
+  .hero.band h1{font-size:clamp(3.4rem,9vw,6.2rem);font-variation-settings:"wdth" 122,"wght" 720}
+  .h1br{display:none}
+  @media (min-width:980px){.h1br{display:inline}.hero.band h1{font-size:clamp(4.6rem,8.4vw,7rem);line-height:.88}}
+  .hero.band .lede{max-width:22ch;margin-bottom:30px}
+  .hero.band .links{margin:0}
+  .hero.band .readouts{margin:0;border-bottom:0}
+  .hero.band .readout .num{font-size:clamp(2.3rem,5.4vw,3.5rem);color:var(--signal)}
+  .dot.pulse{animation:pulse 2.2s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--signal) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-copy > *,.console{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy > :nth-child(2){animation-delay:.08s}
+  .hero-copy > :nth-child(3){animation-delay:.16s}
+  .hero-copy > :nth-child(4){animation-delay:.24s}
+  .console{animation-delay:.36s}
+
+  .console{border:1px solid var(--rule);background:var(--surface);border-radius:4px;overflow:hidden}
+  .console-tabs{display:flex;border-bottom:1px solid var(--rule)}
+  .console-tabs button{
+    flex:1;appearance:none;background:none;border:0;border-right:1px solid var(--rule);cursor:pointer;
+    color:var(--muted);padding:13px 10px;font:500 12.5px/1.2 "IBM Plex Mono",ui-monospace,monospace;
+  }
+  .console-tabs button:last-child{border-right:0}
+  .console-tabs button:hover{color:var(--ink)}
+  .console-tabs button[aria-selected="true"]{color:var(--bg);background:var(--signal)}
+  .console-tabs button:focus-visible,.console-acts button:focus-visible{outline:2px solid var(--signal);outline-offset:-3px}
+  .console-body{padding:18px 18px 16px}
+  .console-say{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 104,"wght" 560;
+    font-size:1.06rem;line-height:1.35;margin:0 0 14px;color:var(--ink);min-height:2.7em}
+  .console-acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .console-acts button{
+    appearance:none;cursor:pointer;border:1px solid var(--rule);background:var(--bg);color:var(--ink);
+    border-radius:3px;padding:10px 14px;font:500 12.5px/1 "IBM Plex Mono",ui-monospace,monospace;
+    transition:border-color .15s,color .15s,transform .08s;
+  }
+  .console-acts button:hover{border-color:var(--signal);color:var(--signal)}
+  .console-acts button:active{transform:translateY(1px)}
+  .console-acts button.go{background:var(--signal);border-color:var(--signal);color:var(--bg)}
+  .console-acts button.go:hover{color:var(--bg);filter:brightness(1.08)}
+  .console-acts button.cut{border-color:color-mix(in srgb,var(--warn) 60%,transparent);color:var(--warn)}
+  .console-log{
+    list-style:none;margin:0;padding:12px 14px;min-height:178px;background:var(--bg);border:1px solid var(--rule-soft);
+    border-radius:3px;font:400 12.5px/1.75 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink-2);
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .console-log li{animation:rise .28s ease-out both;overflow-wrap:anywhere}
+  .console-log .req{color:var(--muted)}
+  .console-log .ok{color:var(--signal)}
+  .console-log .bad{color:var(--warn)}
+  .console-log .idle{color:var(--muted)}
+  .console-foot{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-top:12px;
+    font:400 12px/1.5 "IBM Plex Mono",ui-monospace,monospace;color:var(--muted)}
+  .console-foot a{color:var(--signal)}
+
+  .live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);margin:0}
+  .live-cell{padding:16px 22px 20px;border-left:1px solid var(--rule-soft);min-width:0}
+  .live-cell:first-child{border-left:0;padding-left:0}
+  .live-k{display:flex;align-items:center;gap:8px;min-height:17px;font:400 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:var(--muted);margin-bottom:5px}
+  .live-v{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 100,"wght" 560;font-size:1.02rem;
+    color:var(--ink);border-bottom:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  a.live-v:hover{color:var(--signal)}
+  .live-v .pass{color:var(--signal)} .live-v .fail{color:var(--warn)}
+  @media (max-width:760px){
+    .live{grid-template-columns:1fr}
+    .live-cell{border-left:0;padding:12px 0;border-top:1px solid var(--rule-soft)}
+    .live-cell:first-child{border-top:0}
+  }
+
+  h2{font-size:clamp(1.7rem,3.4vw,2.15rem)}
+  .sys-head h3{font-size:1.5rem}
+  .rail .idx{color:var(--signal);font-size:13px}
+  .chip{transition:border-color .15s,color .15s,transform .15s}
+  .chip:hover{border-color:var(--signal);color:var(--signal);transform:translateY(-2px)}
+  @keyframes flow{to{stroke-dashoffset:-24}}
+  .fig.on .ln.sig{stroke-dasharray:8 4;stroke-width:1.6;animation:flow .9s linear infinite}
+  .fig .frame{transition:border-color .25s}
+  .fig.on .frame{border-color:color-mix(in srgb,var(--signal) 40%,var(--rule-soft))}
+
+  .end.band{border-top:0;margin-top:52px;padding:56px 0 64px}
+  .fig{container-type:inline-size}
+  .fig svg.tall{display:none;min-width:0;max-width:260px;margin:0 auto}
+  .fig svg.tall .t{font-size:14px}
+  .fig svg.tall .tm,.fig svg.tall .sigt{font-size:12.5px}
+  @container (max-width: 565.98px){
+    .fig svg.wide{display:none}
+    .fig svg.tall{display:block}
+    .fig figcaption{font-size:12px}
+  }
+  html:not(.js) .console{display:none}
+  html:not(.js) .hero-grid{grid-template-columns:minmax(0,1fr)}
+  html:not(.js) .theme-toggle{display:none}
+  .console-foot a{display:inline-block;padding:4px 0}
+  @media (max-width:560px){
+    .eyebrow{display:block}
+    .eyebrow .dot{display:inline-block;margin-right:10px;vertical-align:1px}
+    .eyebrow > span[aria-hidden]{display:none}
+    .eyebrow > span:last-child{display:block;margin-top:4px;padding-left:17px}
+  }
+  .wrap{padding-bottom:0}
 </style>
 </head>
 <body>
@@ -460,11 +571,11 @@
       <a href="#cv">CV</a>
     </div>
     <div class="nav-actions">
-      <a class="nav-cv mono" href="Daniel-Ude-CV.pdf" download="Daniel-Ude-CV.pdf">
+      <a class="nav-cv mono" href="Daniel-Ude-CV.pdf" download="Daniel-Ude-CV.pdf" aria-label="Download CV (PDF)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         <span>CV</span>
       </a>
-      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch colour theme">
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Dark theme" aria-pressed="false">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9Z"/></svg>
       </button>
@@ -475,23 +586,44 @@
 
 <div class="wrap" id="top">
 
-  <header class="hero">
+  <header class="hero band">
+   <div class="hero-grid">
+    <div class="hero-copy">
     <div class="eyebrow mono">
-      <span class="dot"></span>
+      <span class="dot pulse"></span>
       <span>Available — backend roles, remote</span>
       <span aria-hidden="true">/</span>
       <span>Lagos, Nigeria</span>
     </div>
 
-    <h1>Daniel&nbsp;Ude</h1>
+    <h1>Daniel <br class="h1br">Ude</h1>
 
-    <p class="lede">Backend engineer. I build the systems that <em>stay up</em> when it matters.</p>
+    <p class="lede">Backend engineer. I build Python APIs <em>test-first</em>, with the CI that runs the tests.</p>
 
     <div class="links">
       <a class="btn primary" href="Daniel-Ude-CV.pdf" download="Daniel-Ude-CV.pdf">Download CV</a>
       <a class="btn" href="#systems">See the systems</a>
       <a class="btn" href="mailto:danielude98@gmail.com">Email me</a>
     </div>
+    </div>
+
+    <div class="console" id="console" role="region" aria-label="Try three behaviours from my backends">
+      <div class="console-tabs" role="tablist" aria-label="Scenarios">
+        <button type="button" role="tab" id="tab-idem" data-s="idem" aria-selected="true" aria-controls="conPanel" tabindex="0">Duplicate request</button>
+        <button type="button" role="tab" id="tab-breaker" data-s="breaker" aria-selected="false" aria-controls="conPanel" tabindex="-1">Provider outage</button>
+        <button type="button" role="tab" id="tab-token" data-s="token" aria-selected="false" aria-controls="conPanel" tabindex="-1">Stolen token</button>
+      </div>
+      <div class="console-body" role="tabpanel" id="conPanel" aria-labelledby="tab-idem">
+        <p class="console-say" id="conSay"></p>
+        <div class="console-acts" id="conActs"></div>
+        <ul class="console-log" id="conLog" aria-live="polite"></ul>
+        <div class="console-foot">
+          <span>Simulated in your browser, mirroring the real code.</span>
+          <a id="conSrc" href="https://github.com/dannyude/pollar-app">Read the code</a>
+        </div>
+      </div>
+    </div>
+   </div>
 
     <div class="readouts">
       <div class="readout">
@@ -511,8 +643,15 @@
         <span class="lbl mono">Client projects delivered</span>
       </div>
     </div>
+
+    <div class="live" id="live">
+      <div class="live-cell"><div class="live-k"><span class="dot" id="liveDot"></span><span id="liveCiK">PatStat CI on GitHub Actions</span></div><a class="live-v" id="liveCi" href="https://github.com/dannyude/Pat-Stat/actions">See the test runs</a></div>
+      <div class="live-cell"><div class="live-k" id="liveP1K">Code</div><a class="live-v" id="liveP1" href="https://github.com/dannyude?tab=repositories">All repositories</a></div>
+      <div class="live-cell"><div class="live-k" id="liveP2K">Writing</div><a class="live-v" id="liveP2" href="https://github.com/dannyude/system-design-fundamentals">System design guide</a></div>
+    </div>
   </header>
 
+  <main id="main">
   <section class="section" id="position">
     <div class="rail mono"><span class="idx">01</span>Position</div>
     <div class="prose">
@@ -577,21 +716,21 @@
         <p>The whole design turns on one awkward fact: the other leg is a bank transfer the server will never see. So the escrow moves on evidence only — USDC is locked up front and released when the counterparty confirms, and a disputed order <strong>freezes on purpose</strong>. No timer advances it and no action is offered to either party, because whether naira actually arrived is not something the system can know. An operator settles it against the receipt.</p>
         <p>The backend is <strong>functional core, imperative shell</strong>. Every rule — who may act on an order and when, what it costs, what an agent's float allows, whether a Stellar payment really funds a cash-out — is a pure function over immutable records in <code>domain/</code>, with no <code>await</code>, no I/O and no clock; <code>now</code> is passed in. Postgres, Stellar and Pollar sit at the edges and are handed to services explicitly. Enforcement and the actions the UI offers read the <strong>same state-machine table</strong>, so the buttons a user sees cannot drift from the rules the server applies.</p>
     
-        <p>I wrote the backend, and wired a teammate's Next.js UI to the real API, by <strong>directing AI coding subagents in a test-first loop</strong>: I defined the behaviours and approved every test list before code was written. <strong>64 tests</strong> cover failed, short and duplicate payments, expired orders and refund windows.</p>    <p>Paying the same person twice is the failure that costs real money, so it gets its own decision layer: the Stellar gateway reports what the chain shows, a pure function judges it, and a second payout is reachable only by an operator marking the first one bounced — never by either party claiming a transfer failed. A <strong>public, sign-in-free proof page</strong> shows live escrow reserves against every agent's liabilities, each settled order linked to its on-chain transaction.</p>
+        <p>I wrote the backend, and wired a teammate's Next.js UI to the real API, by <strong>directing AI coding subagents in a test-first loop</strong>: I defined the behaviours and approved every test list before code was written. <strong>64 tests</strong> cover failed, short and duplicate payments, expired orders and refund windows.</p>    <p>Paying the same person twice is the failure that costs real money, so it gets its own decision layer: the Stellar gateway reports what the chain shows, a pure function judges it, and a second payout is reachable only by an operator marking the first one bounced — never by either party claiming a transfer failed. The app also has an <strong>authenticated proof page</strong>.</p>
 <figure class="fig"><div class="frame">
-<svg viewBox="0 0 800 292" role="img" aria-label="USDC is locked in a Stellar escrow controlled by the Puente API, while the naira leg travels bank-to-bank outside the system.">
+<svg class="wide" viewBox="0 0 800 292" role="img" aria-label="USDC is locked in a Stellar escrow controlled by the Puente API, while the naira leg travels bank-to-bank outside the system.">
 <defs><marker id="ar4" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="head"/></marker><marker id="as4" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="headsig"/></marker></defs>
 <rect class="bx" x="6" y="26" width="150" height="56" rx="2"/><text class="t" x="81" y="52" text-anchor="middle">Customer</text><text class="tm" x="81" y="69" text-anchor="middle">Pollar wallet</text>
 <rect class="bx" x="300" y="26" width="180" height="56" rx="2"/><text class="t" x="390" y="52" text-anchor="middle">Puente API</text><text class="tm" x="390" y="69" text-anchor="middle">FastAPI · pure domain</text>
 <rect class="bx" x="630" y="26" width="150" height="56" rx="2"/><text class="t" x="705" y="52" text-anchor="middle">Agent</text><text class="tm" x="705" y="69" text-anchor="middle">float in escrow</text>
 <rect class="bx" x="300" y="146" width="180" height="56" rx="2"/><text class="t" x="390" y="172" text-anchor="middle">Stellar escrow</text><text class="tm" x="390" y="189" text-anchor="middle">USDC · server-signed</text>
-<rect class="bx" x="600" y="146" width="180" height="56" rx="2"/><text class="t" x="690" y="172" text-anchor="middle">/api/proof</text><text class="tm" x="690" y="189" text-anchor="middle">public · sign-in free</text>
+<rect class="bx" x="600" y="146" width="180" height="56" rx="2"/><text class="t" x="690" y="172" text-anchor="middle">Proof page</text><text class="tm" x="690" y="189" text-anchor="middle">sign-in required</text>
 <path class="ln" d="M156 54 H292" marker-end="url(#ar4)"/><text class="tm" x="224" y="45" text-anchor="middle">order</text>
 <path class="ln" d="M480 54 H622" marker-end="url(#ar4)"/><text class="tm" x="551" y="45" text-anchor="middle">queue</text>
 <path class="ln sig" d="M390 82 V138" marker-end="url(#as4)"/><text class="sigt" x="400" y="118">lock / release</text>
 <path class="ln" d="M480 174 H592" marker-end="url(#ar4)"/>
 <path class="ln dash" d="M81 82 V246 H705 V90"/><text class="tm" x="393" y="238" text-anchor="middle">naira · bank transfer · off-system</text>
-</svg>
+</svg><svg class="tall" viewBox="0 0 260 512" role="img" aria-label="USDC is locked in a Stellar escrow controlled by the Puente API, while the naira leg travels bank-to-bank outside the system."><defs><marker id="ar4m" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="head"/></marker><marker id="as4m" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="headsig"/></marker></defs><rect class="bx" x="20" y="8" width="220" height="56" rx="2"/><text class="t" x="130" y="32" text-anchor="middle">Customer</text><text class="tm" x="130" y="50" text-anchor="middle">Pollar wallet</text><path class="ln" d="M130 64 V104" marker-end="url(#ar4m)"/><text class="tm" x="140" y="89" text-anchor="start">order</text><rect class="bx" x="20" y="112" width="220" height="56" rx="2"/><text class="t" x="130" y="136" text-anchor="middle">Puente API</text><text class="tm" x="130" y="154" text-anchor="middle">FastAPI · pure domain</text><path class="ln" d="M130 168 V232" marker-end="url(#ar4m)"/><text class="tm" x="140" y="206" text-anchor="start">queue</text><text class="tm" x="24" y="190" text-anchor="start">naira · bank</text><text class="tm" x="24" y="206" text-anchor="start">transfer,</text><text class="tm" x="24" y="222" text-anchor="start">off-system</text><rect class="bx" x="20" y="240" width="220" height="56" rx="2"/><text class="t" x="130" y="264" text-anchor="middle">Agent</text><text class="tm" x="130" y="282" text-anchor="middle">float in escrow</text><path class="ln dash" d="M20 36 H8 V268 H20"/><path class="ln sig" d="M240 140 H252 V372 H248" marker-end="url(#as4m)"/><text class="sigt" x="244" y="324" text-anchor="end">lock / release</text><rect class="bx" x="20" y="344" width="220" height="56" rx="2"/><text class="t" x="130" y="368" text-anchor="middle">Stellar escrow</text><text class="tm" x="130" y="386" text-anchor="middle">USDC · server-signed</text><path class="ln" d="M130 400 V440" marker-end="url(#ar4m)"/><rect class="bx" x="20" y="448" width="220" height="56" rx="2"/><text class="t" x="130" y="472" text-anchor="middle">Proof page</text><text class="tm" x="130" y="490" text-anchor="middle">sign-in required</text></svg>
 </div><figcaption>The escrow is the only leg the server controls — which is exactly why the bank transfer is the only thing left to dispute.</figcaption></figure>
         <div class="specs mono">
           <span><b>0</b> I/O in the domain layer</span><span>Stellar · USDC escrow</span><span>PostgreSQL</span><span>Next.js</span><span><a href="https://pollar-app-alpha.vercel.app">Live demo</a></span>
@@ -607,7 +746,7 @@
         <p>Intentra ties every payment to what a person actually authorised and what was actually delivered: the AI proposes, the human signs an <strong>EIP-712 mandate</strong>, USDC sits in a Solidity escrow on the Arc testnet, delivery photos are hashed and anchored on-chain, and a disputed job settles only on a split both parties signed. I built the <strong>FastAPI modular monolith</strong> that orchestrates it — the trusted coordinator that never holds funds.</p>
         <p>The engineering discipline is the part I'd point at. Transaction state changes only through a <strong>state machine with a transition table</strong>, a row lock (<code>SELECT … FOR UPDATE</code>), a version counter and an audit log; the tests refuse every transition not in the table. EIP-712 signature checks and idempotency keys cover the rest.</p>
 <figure class="fig"><div class="frame">
-<svg viewBox="0 0 800 300" role="img" aria-label="The API requests changes from the escrow contract, but only the event watcher writes money state into the database.">
+<svg class="wide" viewBox="0 0 800 300" role="img" aria-label="The API requests changes from the escrow contract, but only the event watcher writes money state into the database.">
 <defs><marker id="ar1" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="head"/></marker><marker id="as1" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="headsig"/></marker></defs>
 <rect class="bx" x="6" y="36" width="150" height="58" rx="2"/><text class="t" x="81.0" y="63.0" text-anchor="middle">Wallet</text><text class="tm" x="81.0" y="80.0" text-anchor="middle">Privy · EIP-712</text>
 <rect class="bx" x="272" y="36" width="196" height="58" rx="2"/><text class="t" x="370.0" y="63.0" text-anchor="middle">FastAPI</text><text class="tm" x="370.0" y="80.0" text-anchor="middle">orchestrator</text>
@@ -630,7 +769,7 @@
 <line class="ln" x1="379" y1="141" x2="361" y2="159"/>
 <text class="tm" x="352" y="145" text-anchor="end">money state is</text>
 <text class="tm" x="352" y="160" text-anchor="end">never written here</text>
-</svg>
+</svg><svg class="tall" viewBox="0 0 260 512" role="img" aria-label="The API requests changes from the escrow contract, but only the event watcher writes money state into the database."><defs><marker id="ar1m" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="head"/></marker><marker id="as1m" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="headsig"/></marker></defs><rect class="bx" x="20" y="8" width="220" height="56" rx="2"/><text class="t" x="130" y="32" text-anchor="middle">Wallet</text><text class="tm" x="130" y="50" text-anchor="middle">Privy · EIP-712</text><path class="ln" d="M130 64 V104" marker-end="url(#ar1m)"/><text class="tm" x="140" y="89" text-anchor="start">signs mandate</text><rect class="bx" x="20" y="112" width="220" height="56" rx="2"/><text class="t" x="130" y="136" text-anchor="middle">FastAPI</text><text class="tm" x="130" y="154" text-anchor="middle">orchestrator</text><path class="ln" d="M130 168 V226" marker-end="url(#ar1m)"/><text class="tm" x="140" y="192" text-anchor="start">createIntent</text><text class="tm" x="140" y="208" text-anchor="start">fundIntent</text><text class="tm" x="26" y="187" text-anchor="start">money state</text><text class="tm" x="26" y="203" text-anchor="start">is never</text><text class="tm" x="26" y="219" text-anchor="start">written here</text><line class="ln" x1="3" y1="195" x2="17" y2="209"/><line class="ln" x1="17" y1="195" x2="3" y2="209"/><rect class="bx" x="20" y="234" width="220" height="56" rx="2"/><text class="t" x="130" y="258" text-anchor="middle">IntentraEscrow</text><text class="tm" x="130" y="276" text-anchor="middle">Arc · USDC</text><path class="ln sig" d="M130 290 V360" marker-end="url(#as1m)"/><text class="sigt" x="140" y="310" text-anchor="start">emits</text><text class="sigt" x="140" y="326" text-anchor="start">IntentFunded</text><text class="sigt" x="140" y="342" text-anchor="start">IntentResolved</text><rect class="bx" x="20" y="368" width="220" height="44" rx="2"/><text class="t" x="130" y="395" text-anchor="middle">event watcher</text><path class="ln sig" d="M130 412 V452" marker-end="url(#as1m)"/><text class="sigt" x="140" y="437" text-anchor="start">applies</text><rect class="bx" x="20" y="460" width="220" height="44" rx="2"/><text class="t" x="130" y="487" text-anchor="middle">transactions.state</text><path class="ln dash" d="M20 140 H10 V482 H20"/></svg>
 </div><figcaption>Money states commit on chain events only — the API requests, the watcher applies.</figcaption></figure>
         <div class="specs mono">
           <span><b>150</b> tests</span><span>EIP-712 · Solidity · The Graph</span><span>FastAPI · PostgreSQL</span>
@@ -645,7 +784,7 @@
         <p>A <strong>multi-tenant patient status platform.</strong> Clinical staff update patient state; families get push notifications when it changes. Each hospital is a tenant: every route scopes its queries to the user's hospital, and tests check that one hospital can't read another's patients.</p>
         <p>Ships with role-based access control, WebSocket live updates behind a token watchdog, shift-handover workflows, emergency flags, a super-admin backoffice, and five dedicated documents covering architecture, security and operations.</p>
 <figure class="fig"><div class="frame">
-<svg viewBox="0 0 780 280" role="img" aria-label="A clinical status update passes a tenant check, then goes live to ward dashboards and as a push notification to family phones.">
+<svg class="wide" viewBox="0 0 780 280" role="img" aria-label="A clinical status update passes a tenant check, then goes live to ward dashboards and as a push notification to family phones.">
 <defs><marker id="ar3" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="head"/></marker><marker id="as3" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="headsig"/></marker></defs>
 <rect class="bx" x="4" y="112" width="140" height="58" rx="2"/><text class="t" x="74.0" y="145.0" text-anchor="middle">clinical staff</text>
 <rect class="bx" x="214" y="112" width="188" height="58" rx="2"/><text class="t" x="308" y="139" text-anchor="middle">API</text><text class="tm" x="308" y="156" text-anchor="middle">tenant guard</text>
@@ -660,7 +799,7 @@
 <line class="ln" x1="562" y1="212" x2="592" y2="212" marker-end="url(#ar3)"/>
 <text class="tm" x="577" y="203" text-anchor="middle">FCM</text>
 <text class="sigt" x="308" y="192" text-anchor="middle">every path re-checks hospital_id</text>
-</svg>
+</svg><svg class="tall" viewBox="0 0 260 480" role="img" aria-label="A clinical status update passes a tenant check, then goes live to ward dashboards and as a push notification to family phones."><defs><marker id="ar3m" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="head"/></marker><marker id="as3m" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="headsig"/></marker></defs><rect class="bx" x="20" y="8" width="220" height="44" rx="2"/><text class="t" x="130" y="35" text-anchor="middle">clinical staff</text><path class="ln" d="M130 52 V92" marker-end="url(#ar3m)"/><text class="tm" x="140" y="77" text-anchor="start">update</text><rect class="bx" x="20" y="100" width="220" height="92" rx="2"/><text class="t" x="130" y="124" text-anchor="middle">API</text><text class="tm" x="130" y="142" text-anchor="middle">tenant guard</text><text class="sigt" x="130" y="160" text-anchor="middle">every path re-checks</text><text class="sigt" x="130" y="178" text-anchor="middle">hospital_id</text><path class="ln sig" d="M80 192 V236" marker-end="url(#as3m)"/><text class="sigt" x="90" y="220" text-anchor="start">WebSocket · live</text><rect class="bx" x="20" y="244" width="220" height="44" rx="2"/><text class="t" x="130" y="271" text-anchor="middle">ward dashboards</text><path class="ln" d="M240 128 H252 V358 H248" marker-end="url(#ar3m)"/><rect class="bx" x="20" y="336" width="220" height="44" rx="2"/><text class="t" x="130" y="363" text-anchor="middle">Celery</text><path class="ln" d="M130 380 V420" marker-end="url(#ar3m)"/><text class="tm" x="140" y="405" text-anchor="start">FCM</text><rect class="bx" x="20" y="428" width="220" height="44" rx="2"/><text class="t" x="130" y="455" text-anchor="middle">family phones</text></svg>
 </div><figcaption>One status change, two delivery paths — both scoped to its hospital.</figcaption></figure>
         <div class="specs mono">
           <span><b>248</b> tests</span><span><b>31</b> test files</span><span><b>12</b> migrations</span><span>FastAPI · Celery · Redis · FCM</span>
@@ -675,7 +814,7 @@
         <p>An <strong>LLM document-extraction API for multiple tenants.</strong> Upload a PDF, image or DOCX; get structured JSON back by async polling or webhook callback.</p>
         <p>Schema-driven extraction runs through an <strong>LLM map-reduce pipeline with layered reliability</strong>, so a single model outage never permanently blocks a job. Redis Bloom filters catch duplicate uploads before they cost anything. API keys are stored as SHA-256 hashes and job queries are tenant-scoped.</p>
 <figure class="fig"><div class="frame">
-<svg viewBox="0 0 800 292" role="img" aria-label="An uploaded document is split into chunks, each extracted by the model in parallel, then merged into one JSON result, with retries and fallbacks around each call.">
+<svg class="wide" viewBox="0 0 800 292" role="img" aria-label="An uploaded document is split into chunks, each extracted by the model in parallel, then merged into one JSON result, with retries and fallbacks around each call.">
 <defs><marker id="ar2" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="head"/></marker><marker id="as2" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="headsig"/></marker></defs>
 <rect class="bx" x="4" y="116" width="124" height="56" rx="2"/><text class="t" x="66.0" y="142.0" text-anchor="middle">upload</text><text class="tm" x="66.0" y="159.0" text-anchor="middle">PDF · DOCX</text>
 <rect class="bx" x="168" y="116" width="124" height="56" rx="2"/><text class="t" x="230.0" y="148.0" text-anchor="middle">chunker</text>
@@ -695,7 +834,7 @@
 <text class="tm" x="205" y="98" text-anchor="middle">splits past the context window</text>
 <path class="ln sig" d="M332 266 L332 274 L482 274 L482 266"/>
 <text class="sigt" x="407" y="288" text-anchor="middle">circuit breaker · 3 retries, exponential backoff · JSON repair</text>
-</svg>
+</svg><svg class="tall" viewBox="0 0 260 586" role="img" aria-label="An uploaded document is split into chunks, each extracted by the model in parallel, then merged into one JSON result, with retries and fallbacks around each call."><defs><marker id="ar2m" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="head"/></marker><marker id="as2m" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" class="headsig"/></marker></defs><rect class="bx" x="20" y="8" width="220" height="56" rx="2"/><text class="t" x="130" y="32" text-anchor="middle">upload</text><text class="tm" x="130" y="50" text-anchor="middle">PDF · DOCX</text><path class="ln" d="M130 64 V104" marker-end="url(#ar2m)"/><rect class="bx" x="20" y="112" width="220" height="74" rx="2"/><text class="t" x="130" y="136" text-anchor="middle">chunker</text><text class="tm" x="130" y="154" text-anchor="middle">splits past the</text><text class="tm" x="130" y="172" text-anchor="middle">context window</text><path class="ln" d="M32 186 V326"/><path class="ln" d="M32 226 H48" marker-end="url(#ar2m)"/><rect class="bx" x="56" y="206" width="160" height="40" rx="2"/><text class="t" x="136" y="231" text-anchor="middle">LLM extract</text><path class="ln" d="M216 226 H240"/><path class="ln" d="M32 276 H48" marker-end="url(#ar2m)"/><rect class="bx" x="56" y="256" width="160" height="40" rx="2"/><text class="t" x="136" y="281" text-anchor="middle">LLM extract</text><path class="ln" d="M216 276 H240"/><path class="ln" d="M32 326 H48" marker-end="url(#ar2m)"/><rect class="bx" x="56" y="306" width="160" height="40" rx="2"/><text class="t" x="136" y="331" text-anchor="middle">LLM extract</text><path class="ln" d="M216 326 H240"/><path class="ln sig" d="M56 354 V360 H216 V354"/><text class="sigt" x="136" y="378" text-anchor="middle">circuit breaker</text><text class="sigt" x="136" y="394" text-anchor="middle">3 retries · exponential</text><text class="sigt" x="136" y="410" text-anchor="middle">backoff · JSON repair</text><path class="ln" d="M240 226 V452 H228" marker-end="url(#ar2m)"/><rect class="bx" x="40" y="430" width="180" height="44" rx="2"/><text class="t" x="130" y="457" text-anchor="middle">merge</text><path class="ln" d="M130 474 V514" marker-end="url(#ar2m)"/><rect class="bx" x="20" y="522" width="220" height="56" rx="2"/><text class="t" x="130" y="546" text-anchor="middle">JSON</text><text class="tm" x="130" y="564" text-anchor="middle">structured</text></svg>
 </div><figcaption>One model timeout cannot strand a job — each chunk fails and recovers on its own.</figcaption></figure>
         <div class="specs mono">
           <span><b>24</b> tests</span><span>Celery workers</span><span>MinIO (S3-compatible)</span><span>Webhook callbacks</span>
@@ -766,9 +905,9 @@
           <h3>Daniel Ude — Curriculum Vitae</h3>
           <p>Everything on this page on one page: experience, selected projects, writing, skills and education.</p>
           <div class="cv-meta mono">
-            <span>PDF · 91 KB</span>
+            <span>PDF · 62 KB</span>
             <span>1 page</span>
-            <span>Updated November 2026</span>
+            <span>Updated December 2026</span>
           </div>
         </div>
         <div class="cv-actions">
@@ -778,14 +917,15 @@
       </div>
     </div>
   </section>
+  </main>
 
-  <footer class="end">
+  <footer class="end band">
     <div>
-      <h2 class="disp">Need a backend that survives production?</h2>
+      <h2 class="disp">Need a backend engineer who writes the tests first?</h2>
       <p class="mono" style="color:var(--muted);margin:0 0 8px">Open to backend engineering roles — remote.</p>
       <p class="mono" style="color:var(--muted);margin:0">
         <a href="mailto:danielude98@gmail.com">danielude98@gmail.com</a>
-        &nbsp;·&nbsp; Lekki, Lagos, Nigeria
+        &nbsp;·&nbsp; Lagos, Nigeria
       </p>
     </div>
     <div class="links">
@@ -837,11 +977,15 @@
     var saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) {}
     if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
-    btn.addEventListener("click", function () {
-      var isDark = root.getAttribute("data-theme") === "dark" ||
+    function isDark() {
+      return root.getAttribute("data-theme") === "dark" ||
         (!root.hasAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      var next = isDark ? "light" : "dark";
+    }
+    btn.setAttribute("aria-pressed", String(isDark()));
+    btn.addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
       root.setAttribute("data-theme", next);
+      btn.setAttribute("aria-pressed", String(next === "dark"));
       try { localStorage.setItem("theme", next); } catch (e) {}
     });
   })();
@@ -900,6 +1044,169 @@
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
     update();
+  })();
+</script>
+
+<script>
+  /* Console: three behaviours from the real backends, simulated in the browser. */
+  (function () {
+    var say = document.getElementById("conSay"), acts = document.getElementById("conActs"),
+        log = document.getElementById("conLog"), src = document.getElementById("conSrc");
+    if (!say) return;
+    var tabs = [].slice.call(document.querySelectorAll(".console-tabs button"));
+    var MAX = 6;
+
+    function line(cls, text) {
+      var idle = log.querySelector(".idle"); if (idle) idle.remove();
+      var li = document.createElement("li"); li.className = cls; li.textContent = text; log.appendChild(li);
+      while (log.children.length > MAX) log.removeChild(log.firstChild);
+    }
+    function button(label, cls, fn) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = label;
+      if (cls) b.className = cls; b.addEventListener("click", fn); acts.appendChild(b); return b;
+    }
+    function hex() { return Math.floor(Math.random() * 0xffff).toString(16).padStart(4, "0"); }
+
+    var scenes = {
+      idem: {
+        say: "Send the same order twice. A retry must never create a second order.",
+        src: "https://github.com/dannyude/pollar-app", idle: "Puente · order creation. Press Send order, then press it again.",
+        start: function () {
+          var st = { key: "k_" + hex(), seen: {}, next: 1042 };
+          button("Send order", "go", function () {
+            line("req", "POST /orders   Idempotency-Key: " + st.key);
+            if (st.seen[st.key]) line("ok", "same key → returned ord_" + st.seen[st.key] + ", nothing new created");
+            else { st.seen[st.key] = st.next++; line("ok", "created ord_" + st.seen[st.key]); }
+          });
+          button("Use a new key", "", function () { st.key = "k_" + hex(); line("req", "new Idempotency-Key: " + st.key); });
+        }
+      },
+      breaker: {
+        say: "Cut the LLM provider mid-work. Jobs should pause, then finish on their own when it returns.",
+        src: "https://github.com/dannyude/DockFlow_API", idle: "DocFlow · extraction jobs. Upload, cut the provider, upload again, restore.",
+        start: function () {
+          var st = { down: false, paused: [], next: 7 }, toggle;
+          button("Upload a document", "go", function () {
+            var id = st.next++;
+            line("req", "job " + id + " queued");
+            if (st.down) { st.paused.push(id); line("bad", "job " + id + " paused: circuit breaker is open"); }
+            else line("ok", "job " + id + " extracted → JSON ready");
+          });
+          toggle = button("Cut the provider", "cut", function () {
+            st.down = !st.down;
+            toggle.textContent = st.down ? "Restore the provider" : "Cut the provider";
+            toggle.className = st.down ? "go" : "cut";
+            if (st.down) line("bad", "provider down → breaker opens, workers stop calling the model");
+            else {
+              line("ok", st.paused.length ? "provider back → sweeper re-queues " + st.paused.length + " paused job" + (st.paused.length === 1 ? "" : "s")
+                                          : "provider back → nothing was waiting");
+              st.paused.forEach(function (id) { line("ok", "job " + id + " extracted → JSON ready"); });
+              st.paused = [];
+            }
+          });
+        }
+      },
+      token: {
+        say: "Replay a refresh token that was already used. Every session for that user should die.",
+        src: "https://github.com/dannyude/medication-reminder-api", idle: "MediReminder · sessions. Refresh once, then replay the old token.",
+        start: function () {
+          var st = { n: 3, revoked: false };
+          button("Refresh the session", "go", function () {
+            if (st.revoked) { line("bad", "rejected: no active session, sign in again"); return; }
+            line("req", "POST /auth/refresh   token rt_" + st.n);
+            st.n++; line("ok", "rt_" + (st.n - 1) + " retired → new token rt_" + st.n + " issued");
+          });
+          button("Replay an old token", "cut", function () {
+            line("req", "POST /auth/refresh   token rt_" + (st.n - 1) + " (already used)");
+            st.revoked = true; line("bad", "reuse detected → all of this user's sessions revoked");
+          });
+          button("Sign in again", "", function () { st.revoked = false; st.n++; line("ok", "signed in → token rt_" + st.n + " issued"); });
+        }
+      }
+    };
+
+    var panel = document.getElementById("conPanel");
+    function show(name) {
+      var sc = scenes[name];
+      tabs.forEach(function (t) {
+        var on = t.getAttribute("data-s") === name;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        if (on) panel.setAttribute("aria-labelledby", t.id);
+      });
+      say.textContent = sc.say; src.href = sc.src; acts.textContent = ""; log.textContent = "";
+      var li = document.createElement("li"); li.className = "idle"; li.textContent = sc.idle; log.appendChild(li);
+      sc.start();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(t.getAttribute("data-s")); });
+      t.addEventListener("keydown", function (e) {
+        var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        var next = tabs[(j + tabs.length) % tabs.length];
+        next.focus();
+        show(next.getAttribute("data-s"));
+      });
+    });
+    show("idem");
+  })();
+</script>
+
+<script>
+  /* Live strip: real data from the public GitHub API. The static links stay if it can't load. */
+  (function () {
+    var box = document.getElementById("live");
+    if (!box || !window.fetch) return;
+    var SKIP = { "dannyude": 1, "portfolio": 1, "dannyude.github.io": 1 };
+    var WORD = { success: "passed", failure: "failed", cancelled: "cancelled", timed_out: "timed out",
+                 action_required: "waiting for approval", skipped: "skipped" };
+    function ago(iso) {
+      var d = Math.max(0, (Date.now() - new Date(iso).getTime()) / 864e5);
+      if (d < 1) return "today"; if (d < 2) return "yesterday";
+      if (d < 14) return Math.floor(d) + " days ago"; if (d < 60) return Math.floor(d / 7) + " weeks ago";
+      return Math.floor(d / 30) + " months ago";
+    }
+    function get(url) {
+      try { var c = JSON.parse(sessionStorage.getItem(url) || "null"); if (c && Date.now() - c.t < 6e5) return Promise.resolve(c.d); } catch (e) {}
+      return fetch(url, { headers: { Accept: "application/vnd.github+json" } }).then(function (r) {
+        if (!r.ok) throw new Error(r.status); return r.json();
+      }).then(function (d) { try { sessionStorage.setItem(url, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} return d; });
+    }
+    Promise.all([
+      get("https://api.github.com/repos/dannyude/Pat-Stat/actions/runs?per_page=1"),
+      get("https://api.github.com/users/dannyude/repos?sort=pushed&per_page=10")
+    ]).then(function (res) {
+      var run = res[0] && res[0].workflow_runs && res[0].workflow_runs[0];
+      var repos = (Array.isArray(res[1]) ? res[1] : []).filter(function (r) { return !r.fork && !SKIP[r.name]; });
+      if (!run || repos.length < 2) return;
+      var done = run.status === "completed", ok = run.conclusion === "success";
+      var ci = document.getElementById("liveCi"), mark = document.createElement("span");
+      mark.className = ok || !done ? "pass" : "fail";
+      mark.textContent = done ? (WORD[run.conclusion] || String(run.conclusion || "finished").replace(/_/g, " ")) : "running now";
+      ci.textContent = ""; ci.appendChild(mark);
+      if (done) ci.appendChild(document.createTextNode(" · " + ago(run.updated_at)));
+      ci.href = run.html_url;
+      document.getElementById("liveCiK").textContent = "Live from GitHub: PatStat CI";
+      document.getElementById("liveDot").classList.add("pulse");
+      [["liveP1", "Latest push", repos[0]], ["liveP2", "Before that", repos[1]]].forEach(function (p) {
+        var a = document.getElementById(p[0]);
+        document.getElementById(p[0] + "K").textContent = p[1] + " · " + ago(p[2].pushed_at);
+        a.textContent = p[2].name; a.title = p[2].name; a.href = p[2].html_url;
+      });
+    }).catch(function () {});
+  })();
+</script>
+
+<script>
+  /* Diagrams: the signal path flows while its figure is on screen. */
+  (function () {
+    var figs = [].slice.call(document.querySelectorAll(".fig"));
+    if (!figs.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle("on", e.isIntersecting); });
+    }, { threshold: 0.45 });
+    figs.forEach(function (f) { io.observe(f); });
   })();
 </script>
 
